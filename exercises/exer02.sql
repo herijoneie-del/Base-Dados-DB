@@ -1,20 +1,23 @@
 CREATE SCHEMA Aviacao
 GO
 
-CREATE TABLE Aviacao.Voo(
-    codigo Varchar(10) NOT NULL,
-    companhia Varchar(5) NOT NULL,
-    parrtidahora TIME NOT NULL,
-    partidadata DATE NOT NULL,
-    chegadahora TIME NOT NULL,
-    chegadadata DATE NOT NULL,
-    fusohorario NUMERIC(2) NOT NULL DEFAULT 0,
-    lugarTuristica NUMERIC(3) NULL,
-    lugaresExecutiva NUMERIC(3) NULL,
-    origem Varchar(3) NOT NULL,
-    destino VARCHAR(5) NOT NULL,
-    CONSTRAINT PK_Voo PRIMARY KEY (codigo, companhia),
-);
+IF OBJECT_ID('Aviacao.Voo', 'U') IS NULL
+BEGIN
+    CREATE TABLE Aviacao.Voo(
+        codigo Varchar(10) NOT NULL,
+        companhia Varchar(5) NOT NULL,
+        parrtidahora TIME NOT NULL,
+        partidadata DATE NOT NULL,
+        chegadahora TIME NOT NULL,
+        chegadadata DATE NOT NULL,
+        fusohorario NUMERIC(2) NOT NULL DEFAULT 0,
+        lugarTuristica NUMERIC(3) NULL,
+        lugaresExecutiva NUMERIC(3) NULL,
+        origem Varchar(3) NOT NULL,
+        destino VARCHAR(5) NOT NULL,
+        CONSTRAINT PK_Voo PRIMARY KEY (codigo, companhia)
+    );
+END;
 
 --Aa conntraints tambem podem colocadas separadamente, utilizamos ALTER
 ALTER TABLE Aviacao.Voo ADD
